@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}{{ app_name }} — AI-Powered Product Recommendations{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <span class="pill reveal"><i class="bi bi-cpu"></i> Machine Learning Recommendation Engine</span>
+        <h1 class="hero-title reveal">Discover products you'll
+          <span class="gradient-text">actually love.</span></h1>
+        <p class="hero-lead reveal">{{ app_name }} blends <strong>content-based</strong>, <strong>collaborative</strong>,
+          and <strong>hybrid</strong> machine-learning models to deliver Amazon-grade,
+          personalized recommendations — with explanations for every suggestion.</p>
+        <div class="hero-cta reveal">
+          <a href="{{ url_for('auth.register') }}" class="btn btn-glow btn-lg">Start exploring <i class="bi bi-arrow-right"></i></a>
+          <a href="{{ url_for('main.products') }}" class="btn btn-ghost btn-lg">Browse catalog</a>
+        </div>
+
+        <div class="stat-row reveal">
+          <div class="stat">
+            <span class="stat-num counter" data-target="{{ stats.products }}">0</span>
+            <span class="stat-label">Products</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num counter" data-target="{{ stats.users }}">0</span>
+            <span class="stat-label">Users</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num counter" data-target="{{ stats.interactions }}">0</span>
+            <span class="stat-label">Interactions</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-visual reveal">
+          <div class="glass-card float-card card-a">
+            <i class="bi bi-magic"></i>
+            <div><strong>Hybrid model</strong><span>Content + Collaborative</span></div>
+          </div>
+          <div class="glass-card float-card card-b">
+            <i class="bi bi-graph-up-arrow"></i>
+            <div><strong>Precision@K</strong><span>Evaluated offline</span></div>
+          </div>
+          <div class="glass-card float-card card-c">
+            <i class="bi bi-stars"></i>
+            <div><strong>Explainable</strong><span>"Because you liked…"</span></div>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container features">
+  <div class="row g-4">
+    {% set feats = [
+      ('bi-fonts','Content-Based','TF-IDF + cosine similarity over rich product text features.'),
+      ('bi-people','Collaborative','User-item matrix with KNN & matrix factorization (SVD).'),
+      ('bi-diagram-3','Hybrid Ranking','Weighted blend of both signals for the best of both worlds.'),
+      ('bi-speedometer2','Evaluated','RMSE, MAE, Precision@K, Recall@K, NDCG & coverage.')
+    ] %}
+    {% for icon, t, d in feats %}
+    <div class="col-md-6 col-lg-3">
+      <div class="feature-card glass-card reveal">
+        <span class="feature-ico"><i class="bi {{ icon }}"></i></span>
+        <h3>{{ t }}</h3>
+        <p>{{ d }}</p>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<div class="container">
+  {{ ui.carousel('Trending now', trending, 'Most popular across the catalog', 'bi-fire') }}
+  {{ ui.carousel('Top rated', top_rated, 'Highest rated by our community', 'bi-trophy') }}
+</div>
+
+<section class="container cta-band reveal">
+  <div class="glass-card cta-inner">
+    <div>
+      <h2>Build your personalized feed</h2>
+      <p>Create an account and the engine starts learning your taste instantly.</p>
+    </div>
+    <a href="{{ url_for('auth.register') }}" class="btn btn-glow btn-lg">Create free account</a>
+  </div>
+</section>
+{% endblock %}

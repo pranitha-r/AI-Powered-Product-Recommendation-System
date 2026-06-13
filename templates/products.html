@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}Catalog — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container catalog">
+  <div class="page-head reveal">
+    <h1 class="page-title"><i class="bi bi-grid"></i> Product Catalog</h1>
+    <p class="page-sub">{{ pagination.total }} products · search, filter & compare</p>
+  </div>
+
+  <div class="row g-4">
+    <aside class="col-lg-3">
+      <form class="filter-panel glass-card reveal" method="get">
+        <input type="hidden" name="q" value="{{ filters.q }}" />
+        <h3 class="filter-h">Filters</h3>
+
+        <div class="field">
+          <label>Category</label>
+          <select name="category" class="form-select">
+            <option value="">All categories</option>
+            {% for c in categories %}
+              <option value="{{ c }}" {{ 'selected' if filters.category == c }}>{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Brand</label>
+          <select name="brand" class="form-select">
+            <option value="">All brands</option>
+            {% for b in brands %}
+              <option value="{{ b }}" {{ 'selected' if filters.brand == b }}>{{ b }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="field price-range">
+          <label>Price range</label>
+          <div class="d-flex gap-2">
+            <input type="number" name="min_price" class="form-control" placeholder="Min" value="{{ filters.min_price if filters.min_price is not none }}" />
+            <input type="number" name="max_price" class="form-control" placeholder="Max" value="{{ filters.max_price if filters.max_price is not none }}" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Sort by</label>
+          <select name="sort" class="form-select">
+            {% set opts = [('popularity','Most popular'),('rating','Top rated'),('price_asc','Price: low to high'),('price_desc','Price: high to low'),('name','Name A-Z')] %}
+            {% for val, lbl in opts %}
+              <option value="{{ val }}" {{ 'selected' if filters.sort == val }}>{{ lbl }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <button class="btn btn-glow w-100" type="submit">Apply filters</button>
+        <a class="btn btn-ghost w-100 mt-2" href="{{ url_for('main.products') }}">Reset</a>
+      </form>
+    </aside>
+
+    <div class="col-lg-9">
+      {% if filters.q %}
+        <p class="muted mb-3">Results for "<strong>{{ filters.q }}</strong>"</p>
+      {% endif %}
+
+      {% if products %}
+        <div class="product-grid">
+          {% for p in products %}{{ ui.product_card(p) }}{% endfor %}
+        </div>
+
+        {% if pagination.pages > 1 %}
+        <nav class="pager" aria-label="Pagination">
+          {% set base = request.args.to_dict() %}
+          {% if pagination.has_prev %}
+            {% set _ = base.update({'page': pagination.prev_num}) %}
+            <a class="page-link-glass" href="?{{ base|urlencode }}"><i class="bi bi-chevron-left"></i></a>
+          {% endif %}
+          <span class="page-status">Page {{ pagination.page }} of {{ pagination.pages }}</span>
+          {% if pagination.has_next %}
+            {% set _ = base.update({'page': pagination.next_num}) %}
+            <a class="page-link-glass" href="?{{ base|urlencode }}">Next <i class="bi bi-chevron-right"></i></a>
+          {% endif %}
+        </nav>
+        {% endif %}
+      {% else %}
+        <div class="empty-state glass-card">
+          <i class="bi bi-search"></i>
+          <h3>No products found</h3>
+          <p>Try adjusting your filters or search terms.</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

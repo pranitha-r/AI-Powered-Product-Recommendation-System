@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Compare — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="page-head reveal">
+    <h1 class="page-title"><i class="bi bi-bar-chart-steps"></i> Compare Products</h1>
+    <p class="page-sub">Side-by-side comparison of up to 4 products.</p>
+  </div>
+
+  {% if products %}
+  <div class="compare-wrap glass-card reveal">
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th></th>
+          {% for p in products %}
+          <th>
+            <a class="compare-media" href="{{ url_for('main.product_detail', product_id=p.id) }}">
+              <img src="{{ p.image_url }}" alt="{{ p.name }}" />
+            </a>
+            <a class="compare-name" href="{{ url_for('main.product_detail', product_id=p.id) }}">{{ p.name }}</a>
+          </th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th>Price</th>{% for p in products %}<td class="price">${{ '%.2f'|format(p.price) }}</td>{% endfor %}</tr>
+        <tr><th>Rating</th>{% for p in products %}<td>{{ '%.1f'|format(p.avg_rating) }} ★</td>{% endfor %}</tr>
+        <tr><th>Reviews</th>{% for p in products %}<td>{{ p.num_reviews }}</td>{% endfor %}</tr>
+        <tr><th>Category</th>{% for p in products %}<td>{{ p.category }}</td>{% endfor %}</tr>
+        <tr><th>Brand</th>{% for p in products %}<td>{{ p.brand }}</td>{% endfor %}</tr>
+        <tr><th>Tags</th>{% for p in products %}<td class="muted">{{ p.tags }}</td>{% endfor %}</tr>
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="empty-state glass-card">
+    <i class="bi bi-bar-chart-steps"></i>
+    <h3>Nothing to compare yet</h3>
+    <p>Open a product and click "Compare", or add multiple ids to the URL: <code>/compare?id=1&id=2</code></p>
+    <a class="btn btn-glow" href="{{ url_for('main.products') }}">Browse products</a>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

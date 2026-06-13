@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}{{ product.name }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container product-detail">
+  <nav class="crumbs reveal">
+    <a href="{{ url_for('main.products') }}">Catalog</a>
+    <i class="bi bi-chevron-right"></i>
+    <a href="{{ url_for('main.products', category=product.category) }}">{{ product.category }}</a>
+    <i class="bi bi-chevron-right"></i>
+    <span>{{ product.name }}</span>
+  </nav>
+
+  <div class="row g-5">
+    <div class="col-lg-6">
+      <div class="detail-media glass-card reveal">
+        <div class="skeleton img-skeleton"></div>
+        <img class="lazy-img" data-src="{{ product.image_url }}" alt="{{ product.name }}" />
+      </div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="detail-info reveal">
+        <span class="category-chip">{{ product.category }}</span>
+        <h1 class="detail-title">{{ product.name }}</h1>
+        <div class="detail-meta">
+          {{ ui.stars(product.avg_rating) }}
+          <span class="muted">{{ '%.1f'|format(product.avg_rating) }} · {{ product.num_reviews }} reviews</span>
+          <span class="brand-tag"><i class="bi bi-bookmark"></i> {{ product.brand }}</span>
+        </div>
+        <div class="detail-price">${{ '%.2f'|format(product.price) }}</div>
+
+        <div class="ai-summary glass-card">
+          <div class="ai-summary-head"><i class="bi bi-magic"></i> AI Summary</div>
+          <p id="aiSummary">{{ summary }}</p>
+        </div>
+
+        <p class="detail-desc">{{ product.description }}</p>
+
+        <div class="detail-actions">
+          {% if current_user.is_authenticated %}
+          <form method="post" action="{{ url_for('main.toggle_wishlist', product_id=product.id) }}">
+            <button class="btn {{ 'btn-glow' if in_wishlist else 'btn-ghost' }}" type="submit">
+              <i class="bi {{ 'bi-heart-fill' if in_wishlist else 'bi-heart' }}"></i>
+              {{ 'In wishlist' if in_wishlist else 'Add to wishlist' }}
+            </button>
+          </form>
+          {% else %}
+          <a class="btn btn-ghost" href="{{ url_for('auth.login') }}"><i class="bi bi-heart"></i> Login to save</a>
+          {% endif %}
+          <a class="btn btn-ghost" href="{{ url_for('main.compare', id=product.id) }}"><i class="bi bi-bar-chart-steps"></i> Compare</a>
+        </div>
+
+        {% if current_user.is_authenticated %}
+        <form class="rating-form" method="post" action="{{ url_for('main.rate_product', product_id=product.id) }}">
+          <span class="rate-label">Rate this product:</span>
+          <div class="rate-stars" role="radiogroup">
+            {% for n in [1,2,3,4,5] %}
+              <button type="submit" name="rating" value="{{ n }}" class="rate-star" title="{{ n }} star" aria-label="{{ n }} star">
+                <i class="bi bi-star-fill"></i>
+              </button>
+            {% endfor %}
+          </div>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  {{ ui.carousel('Because you liked this', similar, 'Content-based · TF-IDF similarity', 'bi-magic') }}
+  {{ ui.carousel('Customers who bought this also bought', also_bought, 'Collaborative filtering', 'bi-people') }}
+</section>
+{% endblock %}

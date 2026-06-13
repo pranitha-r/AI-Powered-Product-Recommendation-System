@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Not found — {{ app_name }}{% endblock %}
+{% block content %}
+<section class="container error-page">
+  <div class="glass-card error-inner reveal">
+    <h1 class="error-code gradient-text">404</h1>
+    <h2>Page not found</h2>
+    <p class="muted">The page you're looking for has drifted off into space.</p>
+    <a class="btn btn-glow" href="{{ url_for('main.index') }}"><i class="bi bi-house"></i> Back home</a>
+  </div>
+</section>
+{% endblock %}

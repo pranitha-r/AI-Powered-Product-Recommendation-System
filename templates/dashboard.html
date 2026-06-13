@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Analytics — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container dashboard">
+  <div class="page-head reveal">
+    <h1 class="page-title"><i class="bi bi-graph-up-arrow"></i> Analytics Dashboard</h1>
+    <p class="page-sub">User behaviour insights & recommendation model performance
+      {% if metrics.primary_model %}· primary model: <strong>{{ metrics.primary_model|upper }}</strong>{% endif %}
+    </p>
+  </div>
+
+  <div class="row g-3 metric-cards">
+    {% set head = metrics.headline or {} %}
+    {% set cards = [
+      ('RMSE', head.get('rmse'), 'bi-rulers', 'Lower is better'),
+      ('MAE', head.get('mae'), 'bi-activity', 'Lower is better'),
+      ('Precision@10', head.get('precision@10'), 'bi-bullseye', 'Higher is better'),
+      ('Recall@10', head.get('recall@10'), 'bi-life-preserver', 'Higher is better'),
+      ('NDCG@10', head.get('ndcg@10'), 'bi-list-ol', 'Ranking quality'),
+      ('Coverage', head.get('coverage'), 'bi-grid-3x3-gap', 'Catalog reach')
+    ] %}
+    {% for label, val, icon, hint in cards %}
+    <div class="col-6 col-md-4 col-lg-2">
+      <div class="metric-card glass-card reveal">
+        <i class="bi {{ icon }}"></i>
+        <span class="metric-val">{{ '%.3f'|format(val) if val is not none else '—' }}</span>
+        <span class="metric-label">{{ label }}</span>
+        <span class="metric-hint">{{ hint }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-3 summary-cards mt-1">
+    {% for label, val, icon in [('Products', summary.products, 'bi-box-seam'), ('Users', summary.users, 'bi-people'), ('Interactions', summary.interactions, 'bi-activity'), ('Searches', summary.searches, 'bi-search')] %}
+    <div class="col-6 col-lg-3">
+      <div class="kpi glass-card reveal">
+        <i class="bi {{ icon }}"></i>
+        <span class="kpi-num counter" data-target="{{ val }}">0</span>
+        <span class="kpi-label">{{ label }}</span>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="chart-card glass-card reveal">
+        <h3 class="section-title"><i class="bi bi-eye"></i> Most viewed products</h3>
+        <canvas id="mostViewedChart" height="220"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="chart-card glass-card reveal">
+        <h3 class="section-title"><i class="bi bi-trophy"></i> Top rated products</h3>
+        <canvas id="topRatedChart" height="220"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="chart-card glass-card reveal">
+        <h3 class="section-title"><i class="bi bi-pie-chart"></i> Event distribution</h3>
+        <canvas id="eventChart" height="240"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="chart-card glass-card reveal">
+        <h3 class="section-title"><i class="bi bi-bar-chart"></i> Category popularity</h3>
+        <canvas id="categoryChart" height="240"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

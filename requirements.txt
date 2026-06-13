@@ -1,0 +1,20 @@
+# Core web framework
+Flask==3.0.3
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+Werkzeug==3.0.3
+python-dotenv==1.0.1
+
+# Data / ML
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.1
+scipy==1.13.1
+
+# Optional: matrix-factorization collaborative filtering.
+# Surprise can be hard to compile on some platforms; the app degrades
+# gracefully to a scikit-learn KNN model if it is not installed.
+scikit-surprise==1.1.4 ; python_version < "3.13"
+
+# Production server
+gunicorn==22.0.0

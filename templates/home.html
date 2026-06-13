@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}For You — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container page-head reveal">
+  <h1 class="page-title">Hi {{ current_user.full_name or current_user.username }} <span class="wave">👋</span></h1>
+  <p class="page-sub">Your AI-curated feed, refreshed from your latest activity.</p>
+</section>
+
+<div class="container">
+  {{ ui.carousel('Recommended for you', personalized, 'Hybrid model · content + collaborative', 'bi-magic') }}
+  {% if recently_viewed %}
+    {{ ui.carousel('Recently viewed', recently_viewed, 'Pick up where you left off', 'bi-clock-history') }}
+  {% endif %}
+  {{ ui.carousel('Trending now', trending, 'Popular across the catalog', 'bi-fire') }}
+</div>
+{% endblock %}

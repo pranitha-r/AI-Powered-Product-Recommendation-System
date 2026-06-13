@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% import "_macros.html" as ui with context %}
+{% block title %}Wishlist — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container">
+  <div class="page-head reveal">
+    <h1 class="page-title"><i class="bi bi-heart-fill"></i> Your Wishlist</h1>
+    <p class="page-sub">{{ products|length }} saved {{ 'item' if products|length == 1 else 'items' }}</p>
+  </div>
+
+  {% if products %}
+    <div class="product-grid">
+      {% for p in products %}{{ ui.product_card(p) }}{% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state glass-card">
+      <i class="bi bi-heart"></i>
+      <h3>Your wishlist is empty</h3>
+      <p>Browse the catalog and tap the heart to save products you love.</p>
+      <a class="btn btn-glow" href="{{ url_for('main.products') }}">Browse products</a>
+    </div>
+  {% endif %}
+</section>
+{% endblock %}

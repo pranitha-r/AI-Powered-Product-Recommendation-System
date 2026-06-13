@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Login — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="auth-wrap container">
+  <div class="auth-card glass-card reveal">
+    <h1 class="auth-title"><i class="bi bi-box-arrow-in-right"></i> Welcome back</h1>
+    <p class="auth-sub">Log in to access your personalized recommendations.</p>
+
+    <form method="post" novalidate>
+      <div class="field">
+        <label for="identifier">Email or username</label>
+        <input id="identifier" name="identifier" class="form-control" required autofocus />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" class="form-control" required />
+      </div>
+      <div class="form-check form-row">
+        <input class="form-check-input" type="checkbox" name="remember" id="remember" />
+        <label class="form-check-label" for="remember">Remember me</label>
+      </div>
+      <button class="btn btn-glow w-100" type="submit">Log in</button>
+    </form>
+
+    <p class="auth-alt">New here? <a href="{{ url_for('auth.register') }}">Create an account</a></p>
+    <div class="demo-hint">
+      <i class="bi bi-info-circle"></i> Demo accounts use password <code>demo1234</code> (e.g. any seeded username).
+    </div>
+  </div>
+</section>
+{% endblock %}

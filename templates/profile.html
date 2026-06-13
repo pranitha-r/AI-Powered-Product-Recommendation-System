@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Profile — {{ app_name }}{% endblock %}
+
+{% block content %}
+<section class="container profile">
+  <div class="profile-head glass-card reveal">
+    <div class="avatar">{{ (current_user.full_name or current_user.username)[0]|upper }}</div>
+    <div>
+      <h1 class="profile-name">{{ current_user.full_name or current_user.username }}</h1>
+      <p class="muted">@{{ current_user.username }} · {{ current_user.email }}</p>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-md-3 col-6">
+      <div class="kpi glass-card reveal"><span class="kpi-num">{{ event_counts.get('view', 0) }}</span><span class="kpi-label">Views</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="kpi glass-card reveal"><span class="kpi-num">{{ event_counts.get('cart', 0) }}</span><span class="kpi-label">Cart adds</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="kpi glass-card reveal"><span class="kpi-num">{{ event_counts.get('purchase', 0) }}</span><span class="kpi-label">Purchases</span></div>
+    </div>
+    <div class="col-md-3 col-6">
+      <div class="kpi glass-card reveal"><span class="kpi-num">{{ wishlist_count }}</span><span class="kpi-label">Wishlist</span></div>
+    </div>
+  </div>
+
+  <div class="glass-card mt-4 reveal">
+    <h3 class="section-title"><i class="bi bi-clock-history"></i> Recent activity</h3>
+    {% if interactions %}
+    <ul class="activity-list">
+      {% for it in interactions %}
+      <li>
+        <span class="act-type act-{{ it.event_type }}">{{ it.event_type }}</span>
+        {% if it.product %}
+          <a href="{{ url_for('main.product_detail', product_id=it.product_id) }}">{{ it.product.name }}</a>
+        {% else %}
+          <span class="muted">product #{{ it.product_id }}</span>
+        {% endif %}
+        {% if it.rating %}<span class="muted">· {{ it.rating }}★</span>{% endif %}
+        <span class="act-time muted">{{ it.created_at.strftime('%b %d, %H:%M') }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="muted">No activity yet — start browsing the catalog!</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
