@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Environment
+.env
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# Generated ML artifacts
+models/*.pkl
+models/*.joblib
+
+# Generated datasets (regenerated via scripts/seed)
+data/*.csv
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
